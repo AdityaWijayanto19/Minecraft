@@ -1,0 +1,167 @@
+/* ===============================================
+   CSS KHUSUS UNTUK HALAMAN PLAYLIST (UKURAN RINGKAS)
+   =============================================== */
+
+/* 1. Kontainer Utama Player */
+.music-player {
+    background-color: rgba(18, 18, 18, 0.85);
+    border: 3px solid var(--mc-brown);
+    backdrop-filter: blur(5px);
+    border-radius: 8px;
+    padding: 15px; /* DIKECILKAN */
+    width: 100%;
+    max-width: 275px; /* DIKECILKAN */
+    height: auto;
+    max-height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    box-shadow: 0 0 0 3px var(--mc-dirt);
+    image-rendering: pixelated;
+}
+
+/* 2. Komponen di Dalam Player */
+.player-header {
+    display: flex; justify-content: space-between; align-items: center; color: #ccc; flex-shrink: 0;
+    font-family: var(--mc-font);
+    text-shadow: 2px 2px #000;
+}
+.player-header .playing-from p {
+    font-size: 0.6em;
+    letter-spacing: 1px; margin: 0;
+}
+.player-header .playing-from span {
+    color: var(--mc-text); font-size: 0.7em;
+}
+.player-back-btn, .player-queue-btn {
+    background: none; border: none; color: var(--mc-text); font-size: 1.1em;
+    cursor: pointer; text-decoration: none;
+}
+
+.player-album-art {
+    margin: 15px 0; /* DIKECILKAN */
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #000;
+    border: 2px solid var(--mc-brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.player-album-art img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+.player-track-info {
+    display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; text-align: left;
+}
+.track-details h4 {
+    color: var(--mc-text);
+    font-size: 0.5em; /* DIKECILKAN */
+    margin: 0;
+    font-family: var(--mc-font);
+    text-shadow: 2px 2px #000;
+}
+.track-details p {
+    color: #ccc;
+    font-size: 0.8em; /* DIKECILKAN */
+    margin: 4px 0 0 0;
+    font-family: Arial, sans-serif;
+}
+.track-actions .action-btn {
+    background: none; border: none; color: #ccc; font-size: 1em; /* DIKECILKAN */
+    margin-left: 12px; cursor: pointer;
+}
+
+.player-progress {
+    margin: 18px 0 15px 0; /* DIKECILKAN */
+    flex-shrink: 0;
+}
+.progress-bar-wrapper {
+    background-color: var(--mc-brown);
+    height: 8px; /* DIKECILKAN */
+    position: relative;
+    cursor: pointer;
+    border: 2px solid var(--mc-dirt);
+}
+.progress-bar-fill {
+    background-color: var(--mc-green);
+    height: 100%;
+}
+.progress-bar-handle {
+    background-color: #fff;
+    width: 10px; /* DIKECILKAN */
+    height: 14px; /* DIKECILKAN */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 2px solid #000;
+}
+.time-stamps {
+    display: flex; justify-content: space-between; color: #ccc; font-size: 0.7em;
+    margin-top: 6px;
+    font-family: var(--mc-font);
+    text-shadow: 1px 1px #000;
+}
+
+.player-controls {
+    display: flex; justify-content: space-between; align-items: center; color: var(--mc-text); flex-shrink: 0;
+}
+.control-btn {
+    background: none; border: none; color: var(--mc-text); font-size: 1.4em; /* DIKECILKAN */
+    cursor: pointer;
+}
+.control-btn.play-pause-btn {
+    font-size: 1.6em; /* DIKECILKAN */
+    width: 50px; /* DIKECILKAN */
+    height: 50px; /* DIKECILKAN */
+    border-radius: 50%;
+    border: 2px solid var(--mc-text);
+    background-color: transparent;
+    color: var(--mc-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.control-btn.active {
+    color: var(--mc-green);
+}
+
+.player-footer {
+    display: none;
+}
+
+/* Ganti blok .btn-back-music yang lama dengan ini */
+
+.btn-back-music {
+    /* KUNCI PERBAIKAN: Gunakan position: absolute */
+    position: absolute;
+    top: 90px;  /* Jarak dari atas (di bawah header) */
+    left: 30px; /* Jarak dari kiri */
+    z-index: 10; /* Pastikan tombol ini di atas elemen lain */
+    
+    /* Style yang sudah Anda buat sebelumnya tetap dipertahankan */
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--mc-dirt);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-family: var(--mc-font);
+    font-size: 0.9em;
+    color: #ccc;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+.btn-back-music img {
+    width: 20px;
+    height: 20px;
+}
+.btn-back-music:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-color: var(--mc-green);
+    color: var(--mc-text);
+    transform: translateY(-2px);
+}
